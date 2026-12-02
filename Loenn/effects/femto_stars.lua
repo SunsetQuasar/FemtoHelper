@@ -30,6 +30,7 @@ femto_stars.defaultData = {
     scrollY = 0.0,
     trailSeparation = 1.0,
     animationRate = 2.0,
+    animationRateRange = 0.0,
     alphas = "0.7"
 }
 
