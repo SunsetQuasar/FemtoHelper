@@ -36,6 +36,7 @@ FemtoHelperGloriousPassage.placements = {
 			flag = "",
             enableFlag = "",
             visibilityFlag = "",
+            nearOnlyUI = false
         }
 	},
 	{
@@ -58,6 +59,7 @@ FemtoHelperGloriousPassage.placements = {
 			flag = "",
             enableFlag = "",
             visibilityFlag = "",
+            nearOnlyUI = false
         }
 	},
 	{
@@ -80,6 +82,7 @@ FemtoHelperGloriousPassage.placements = {
 			flag = "",
             enableFlag = "",
             visibilityFlag = "",
+            nearOnlyUI = true
         }
     }
 }

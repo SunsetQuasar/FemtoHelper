@@ -411,7 +411,8 @@ entities.FemtoHelper/GloriousPassage.attributes.description.flag=The flag set wh
 entities.FemtoHelper/GloriousPassage.attributes.name.flag=Set Flag
 entities.FemtoHelper/GloriousPassage.attributes.name.enableFlag=Door Toggle Flag
 entities.FemtoHelper/GloriousPassage.attributes.description.enableFlag=If this field is not empty, the door will require a flag to work.\nPut "!" before the flag to invert it.\nSupports session expressions if Frost Helper is enabled.
-entities.FemtoHelper/GloriousPassage.attributes.description.visibleFlag=If this field is not empty, the door will require a flag to be visible.\nPut "!" before the flag to invert it.\nSupports session expressions if Frost Helper is enabled.
+entities.FemtoHelper/GloriousPassage.attributes.description.visibilityFlag=If this field is not empty, the door will require a flag to be visible.\nPut "!" before the flag to invert it.\nSupports session expressions if Frost Helper is enabled.
+entities.FemtoHelper/GloriousPassage.attributes.description.nearOnlyUI=Only displays the interact prompt if the player is in interaction range.
 
 # Custom Cliffside Wind Flag
 entities.FemtoHelper/CustomCliffsideWindFlag.placements.name.default=Custom Wind Flag

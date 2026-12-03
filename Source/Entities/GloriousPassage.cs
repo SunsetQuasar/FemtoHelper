@@ -5,8 +5,6 @@ using System.Linq;
 
 namespace Celeste.Mod.FemtoHelper.Entities;
 
-public class AlreadyGone() : Component(false, false);
-
 [Tracked]
 [CustomEntity("FemtoHelper/GloriousPassage")]
 public class GloriousPassage : Entity
@@ -27,6 +25,7 @@ public class GloriousPassage : Entity
     public readonly bool KeepDashes;
     public readonly bool SameRoom;
     public bool CarryHoldablesOver;
+    public readonly bool NearOnlyUI;
     public readonly TalkComponent Talk;
     private TimeRateModifier timeRateModifier;
     private readonly string enableFlag;
@@ -52,6 +51,7 @@ public class GloriousPassage : Entity
         CarryHoldablesOver = data.Bool("carryHoldablesOver", false);
         enableFlag = data.String("enableFlag", "");
         visibilityFlag = data.String("visibilityFlag", "");
+        NearOnlyUI = data.Bool("nearOnlyUI", false);
         if (!InteractToOpen) return;
         Add(Talk = new TalkComponent(new Rectangle(0, 0, (int)Collider.Width, (int)Collider.Height), new Vector2(Width / 2, -8), OnTalk));
         Talk.PlayerMustBeFacing = false;
@@ -85,28 +85,36 @@ public class GloriousPassage : Entity
 
     public override void Update()
     {
+        base.Update();
+
         Enabled = EvaluateExpressionAsBoolOrFancyFlag(enableFlag, SceneAs<Level>().Session);
         if (!Enabled)
         {
-            if (Talk != null && Talk.UI != null)
-            {
-                Talk.UI.Visible = false;
-            }
+            Talk?.Enabled = false;
+            Talk?.UI?.Visible = false;
+
             PlayerInside = false;
             return;
         }
         else
         {
-            if (Talk != null && Talk.UI != null)
+            Talk?.Enabled = true;
+            Talk?.UI?.Visible = true;
+        }
+        if (PlayerInside)
+        {
+            if (!Done && !InteractToOpen && Player != null && !Player.Dead && (Player?.OnGround() ?? false) && Input.MoveY.Value == -1 && Lastinput != -1)
             {
-                Talk.UI.Visible = true;
+                Add(new Coroutine(Routine(Player)));
             }
         }
-        base.Update();
-        if (PlayerInside && !Done && !InteractToOpen && Player != null && !Player.Dead && (Player?.OnGround() ?? false) && Input.MoveY.Value == -1 && Lastinput != -1)
+
+        if (NearOnlyUI)
         {
-            Add(new Coroutine(Routine(Player)));
+            Talk?.Enabled = PlayerInside;
+            Talk?.UI?.Visible = PlayerInside;
         }
+
         Lastinput = Input.MoveY.Value;
         PlayerInside = false;
     }
