@@ -33,7 +33,7 @@ for k, v in ipairs(FemtoHelperLimitRefill.fieldInformation.direction.options) do
             respawnTime = 2.5,
             visualOffsetX = 0,
             visualOffsetY = 0,
-            pulseFlag = ""
+            pulseFlag = "",
             strictDashCheck = true,
         }
     }
