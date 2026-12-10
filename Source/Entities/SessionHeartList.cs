@@ -18,7 +18,7 @@ public class SessionHeartPedestal : Entity
         Add(talker = new(new Rectangle(-(int)(width * 0.5f), -(int)height, (int)width, (int)height), Vector2.UnitY * data.Float("offsetY", -16), (player) =>
         {
             //if ((Scene as Level).Session.GetFlag("FemtoHelper_SessionHeartMenu_Open")) return;
-            Scene.Add(new SessionHeartList("Session Hearts"));
+            Scene.Add(new SessionHeartList(Dialog.Clean(data.String("title", "FemtoHelper_sessionHeartPedestal_title"))));
         }));
     }
 

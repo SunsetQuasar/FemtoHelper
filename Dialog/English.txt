@@ -9,6 +9,9 @@ Example text.{n}Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasell
 FemtoHelper_SessionHeart_examplePoem=
 Example Poem
 
+FemtoHelper_sessionHeartPedestal_title=
+Session Hearts
+
 FEMTOHELPER_ERRORHANDLER_INDEX_ZERO=
 "Total Indexes" can't be zero!
 

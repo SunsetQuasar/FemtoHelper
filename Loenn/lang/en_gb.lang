@@ -637,6 +637,7 @@ entities.FemtoHelper/SessionHeartGate.attributes.description.sliceColorB=Seconda
 triggers.FemtoHelper/SessionHeartPedestal.placements.name.default=Session Heart Pedestal
 triggers.FemtoHelper/SessionHeartPedestal.placements.description.default=Interactable area that shows collected Session Hearts.
 triggers.FemtoHelper/SessionHeartPedestal.attributes.description.offsetY=Vertical offset for the talker indicator.
+triggers.FemtoHelper/SessionHeartPedestal.attributes.description.title=The title displayed above the list.
 
 # Particle Emitter
 entities.FemtoHelper/ParticleEmitter.placements.name.default=Particle Emitter
