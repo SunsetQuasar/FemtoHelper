@@ -169,7 +169,7 @@ public class LimitRefill : CustomRefill
     {
         if (self.Get<DirectionConstraint>() is { } d && d.ReadyCount > 0)
         {
-            Vector2 aim = Input.GetAimVector();
+            Vector2 aim = Input.GetAimVector(self.Facing);
 
             // block the dash directly if the player is holding a forbidden direction, and does not have Dash Assist enabled.
             return orig(self) && (SaveData.Instance.Assists.DashAssist || IsDashDirectionAllowed(aim, d));

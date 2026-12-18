@@ -15,6 +15,8 @@ public abstract class DashEffect : Component
     public int UsingCount;
     public bool CurrentlyDashing => UsingCount > 0;
     internal static bool CanDashStorage;
+    // CanDash when StartDash() is called
+    internal static bool CanDashAtStartDash;
     public bool StrictDashCheck;
     // gives back the using charge when the dash ends (AirRefill only consumes the effect when tech succeeds)
     public bool GiveBackUsed = false;
@@ -43,6 +45,7 @@ public abstract class DashEffect : Component
         Everest.Events.Player.OnBeforeUpdate += Player_OnBeforeUpdate;
         On.Celeste.Player.DashBegin += Player_DashBegin;
         On.Celeste.Player.DashEnd += Player_DashEnd;
+        On.Celeste.Player.StartDash += Player_StartDash;
     }
 
     public static bool ShouldUseRefill<T>(Player player, int amount) where T : DashEffect
@@ -90,14 +93,31 @@ public abstract class DashEffect : Component
         return GiveToPlayer<T>(player, amount, strict);
     }
 
+    private static int Player_StartDash(On.Celeste.Player.orig_StartDash orig, Player self)
+    {
+        CanDashAtStartDash = self.CanDash;
+        return orig(self);
+    }
+
     private static void Player_DashBegin(On.Celeste.Player.orig_DashBegin orig, Player self)
     {
         orig(self);
 
         foreach (DashEffect dashEffect in self.Components.GetAll<DashEffect>())
         {
-            //Debug($"CurrentBooster: {(self.CurrentBooster is null ? "null" : self.CurrentBooster.GetType().Name)}");
-            if ((dashEffect.StrictDashCheck && (!CanDashStorage || self.CurrentBooster != null)) || dashEffect.ReadyCount <= 0) continue;
+            bool condition = (dashEffect.StrictDashCheck && !((CanDashStorage || CanDashAtStartDash) && self.CurrentBooster == null)) || dashEffect.ReadyCount <= 0;
+
+#if DEBUG
+            Debug($"""
+
+                 - CurrentBooster: {(self.CurrentBooster is null ? "null" : self.CurrentBooster.GetType().Name)}
+                   CanDashStorage: {CanDashStorage}
+                   CanDash: {self.CanDash}
+                   CanDashAtStartDash: {CanDashAtStartDash}
+                   Verdict: {(condition ? "NO" : "YES")}
+                """);
+#endif
+            if (condition) continue;
 
             dashEffect.OnDashBegin(self);
             dashEffect.ReadyCount--;
@@ -123,11 +143,15 @@ public abstract class DashEffect : Component
     private static void Player_OnBeforeUpdate(Player self)
     {
         CanDashStorage = self.CanDash;
+        CanDashAtStartDash = false;
     }
 
     [OnUnload]
     public static void Unload()
     {
         Everest.Events.Player.OnBeforeUpdate -= Player_OnBeforeUpdate;
+        On.Celeste.Player.DashBegin -= Player_DashBegin;
+        On.Celeste.Player.DashEnd -= Player_DashEnd;
+        On.Celeste.Player.StartDash -= Player_StartDash;
     }
 }

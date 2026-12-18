@@ -2,7 +2,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using static Celeste.ClutterBlock;
 
 namespace Celeste.Mod.FemtoHelper.Entities;
 
@@ -222,7 +221,7 @@ public class RotateDashRefill : CustomRefill
 
     private static Color RotateDashCustomColor(On.Celeste.PlayerHair.orig_GetHairColor orig, PlayerHair self, int index)
     {
-        return self.Entity.Get<RotateDash>() is RotateDash rotateDash ? Color.Lerp(rotateDash.Colors[0], rotateDash.Colors[1], (float)(Math.Sin(self.Scene.TimeActive * 4) * 0.5f) + 0.5f) : orig(self, index);
+        return self.Entity is not null && self.Entity.Get<RotateDash>() is RotateDash rotateDash ? Color.Lerp(rotateDash.Colors[0], rotateDash.Colors[1], (float)(Math.Sin(self.Scene.TimeActive * 4) * 0.5f) + 0.5f) : orig(self, index);
     }
     private static IEnumerator RotateDashCoroutineHook(On.Celeste.Player.orig_DashCoroutine orig, Player self)
     {
