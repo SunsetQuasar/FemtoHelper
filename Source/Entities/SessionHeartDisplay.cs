@@ -288,7 +288,7 @@ public class SessionHeartDisplay : Entity
             float num2 = ActiveFont.Measure(text).X;
             float num3 = 62f + (float)x.Width + 2f + num + num2;
             Color color = Color;
-            if (flashTimer > 0f && Scene != null && Scene.BetweenRawInterval(0.05f))
+            if (!Settings.Instance.DisableFlashes && flashTimer > 0f && Scene != null && Scene.BetweenRawInterval(0.05f))
             {
                 color = FlashColor;
             }
