@@ -64,6 +64,7 @@ FemtoHelperStepMover.placements = {
             linkActivationTo = "refill,crumbleBlock,booster",
             types = "refill,crumbleBlock,booster",
             strictWhitelist = false,
+            targetOtherMovers = true,
         }
     },
 }

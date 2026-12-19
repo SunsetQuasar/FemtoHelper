@@ -332,6 +332,7 @@ entities.FemtoHelper/StepMover.attributes.description.iconCountY=The amount of d
 entities.FemtoHelper/StepMover.attributes.description.iconSpacingX=Distance in pixels between horizontal icon repetitions.
 entities.FemtoHelper/StepMover.attributes.description.iconSpacingY=Distance in pixels between vertical icon repetitions.
 entities.FemtoHelper/StepMover.attributes.description.icon=The icon's texture path.
+entities.FemtoHelper/StepMover.attributes.description.targetOtherMovers=Can target and move other Step Mover entities.
 
 # Timed Flag Refill
 entities.FemtoHelper/TimedFlagRefill.placements.name.boolean=Timed Flag Refill

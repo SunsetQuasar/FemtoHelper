@@ -88,7 +88,7 @@ public class StepMover : Entity
                 (str) => EntityRegistry.GetKnownTypesFromSid(str).Select(t => (t, str))
             )];
 
-        targetTypesAndSIDs.Add((typeof(StepMover), "FemtoHelper/StepMover"));
+        if (data.Bool("targetOtherMovers", true)) targetTypesAndSIDs.Add((typeof(StepMover), "FemtoHelper/StepMover"));
 
         strict = data.Bool("strictWhitelist", true);
 
@@ -209,6 +209,8 @@ public class StepMover : Entity
                 List<Entity> l = Scene.Tracker.GetEntitiesTrackIfNeeded(type);
                 foreach (Entity e in l)
                 {
+                    // don't target yourself (useless + annoying)
+                    if (e == this) continue;
                     if (strict && !str.Equals(e.SourceData?.Name ?? "", StringComparison.InvariantCultureIgnoreCase))
                     {
                         continue;
