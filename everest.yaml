@@ -1,5 +1,5 @@
 - Name: FemtoHelper
-  Version: 1.16.9
+  Version: 1.16.10
   DLL: bin/FemtoHelper.dll
   Dependencies:
     - Name: Everest
