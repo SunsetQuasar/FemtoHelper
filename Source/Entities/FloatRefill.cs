@@ -14,7 +14,7 @@ public class FloatRefill : CustomRefill
         public override void Update()
         {
             base.Update();
-            if ((ReadyCount > 0 || UsingCount > 0) && Entity is Player player && Scene is Level level && player.Top < level.Bounds.Top - 16)
+            if ((ReadyCount > 0 || UsingCount > 0) && Entity is Player player && Scene is Level level && ((FemtoModule.GravityHelperSupport.GetPlayerGravity?.Invoke() ?? 1) == 1 ? (player.Bottom > level.Bounds.Bottom + 16 + 4) : (player.Top < level.Bounds.Top - 16)))
             {
                 player.Die(Vector2.Zero);
             }

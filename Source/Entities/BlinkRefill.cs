@@ -29,8 +29,10 @@ public class BlinkRefill : CustomRefill
                 flagHelper.RemoveSelf();
             });
 
+            Debug("inactive: ");
             foreach (var (type, str) in inactiveTypesAndSIDs)
             {
+                Debug($" - {type.Name}");
                 List<Entity> l = player.Scene.Tracker.GetEntitiesTrackIfNeeded(type);
                 foreach (Entity e in l)
                 {
@@ -51,8 +53,10 @@ public class BlinkRefill : CustomRefill
                 }
             }
 
+            Debug("uncollidable: ");
             foreach (var (type, str) in uncollidableTypesAndSIDs)
             {
+                Debug($" - {type.Name}");
                 List<Entity> l = player.Scene.Tracker.GetEntitiesTrackIfNeeded(type);
                 foreach (Entity e in l)
                 {
@@ -112,13 +116,13 @@ public class BlinkRefill : CustomRefill
 
     public BlinkRefill(EntityData data, Vector2 offset) : base(data.Position + offset, false, data.Bool("oneUse", false), data.String("pulseFlag", ""))
     {
-        inactiveTypesAndSIDs = [.. data.String("inactiveTypes", "crumbleBlock")
+        inactiveTypesAndSIDs = [.. data.Attr("inactiveTypes", "crumbleBlock")
             .Split(',')
             .SelectMany<string, (Type, string)>(
                 (str) => EntityRegistry.GetKnownTypesFromSid(str).Select(t => (t, str))
             )];
 
-        uncollidableTypesAndSIDs = [.. data.String("uncollidableTypes", "refill,FemtoHelper/MinusRefill")
+        uncollidableTypesAndSIDs = [.. data.Attr("uncollidableTypes", "refill,FemtoHelper/MinusRefill")
             .Split(',')
             .SelectMany<string, (Type, string)>(
                 (str) => EntityRegistry.GetKnownTypesFromSid(str).Select(t => (t, str))
@@ -157,7 +161,7 @@ public class BlinkRefill : CustomRefill
 
         BlinkDash blinkDash = DashEffect.GiveToPlayer<BlinkDash>(player, 1, StrictDashCheck);
         blinkDash.inactiveTypesAndSIDs = [.. blinkDash.inactiveTypesAndSIDs.Union(inactiveTypesAndSIDs)];
-        blinkDash.uncollidableTypesAndSIDs = [.. blinkDash.inactiveTypesAndSIDs.Union(uncollidableTypesAndSIDs)];
+        blinkDash.uncollidableTypesAndSIDs = [.. blinkDash.uncollidableTypesAndSIDs.Union(uncollidableTypesAndSIDs)];
 
         blinkDash.strict ??= strict;
     }
