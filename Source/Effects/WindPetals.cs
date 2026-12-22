@@ -63,6 +63,10 @@ public class WindPetals : Backdrop
 
     private float fade;
 
+    //hacky hacky super hacky thing because the petals load before zoom is set so they spawn wrong
+    private bool firstNoticedZoom;
+    private Point prevZoom;
+
     public WindPetals(string colors, float fallingSpeedMin, float fallingSpeedMax, int blurCount, float blurDensity, string texture, int count, float scroll, float spinFrequency, float spinAmplitude, float transparency, float size, float xDriftingSpeedMin, float xDriftingSpeedMax, float windXMultiplier, float windYMultiplier, float extraLoopBorder)
     {
         // this is like communal helper!
@@ -85,6 +89,7 @@ public class WindPetals : Backdrop
         WindXMultiplier = windXMultiplier;
         WindYMultiplier = windYMultiplier;
         ExtraLoopBorder = extraLoopBorder;
+        prevZoom = new Point(GameplayBufferWidth, GameplayBufferHeight);
         for (int i = 0; i < particles.Length; i++)
         {
             Reset(i);
@@ -104,6 +109,18 @@ public class WindPetals : Backdrop
 
     public override void Update(Scene scene)
     {
+        if (!firstNoticedZoom)
+        {
+            firstNoticedZoom = true;
+            if (prevZoom.X != GameplayBufferWidth || prevZoom.Y != GameplayBufferHeight)
+            {
+                for (int i = 0; i < particles.Length; i++)
+                {
+                    Reset(i);
+                }
+            }
+        }
+
         base.Update(scene);
         Level level = scene as Level;
         for (int i = 0; i < particles.Length; i++)
@@ -127,10 +144,12 @@ public class WindPetals : Backdrop
             MTexture mTexture = GFX.Game[Sprite];
             for (int i = 0; i < particles.Length; i++)
             {
+                Particle particle = particles[i];
+
                 Vector2 position = Vector2.Zero;
-                position.X = -16f + Mod(particles[i].Position.X - camera.X, (GameplayBufferWidth + (ExtraLoopBorder * Parallax)) / Parallax);
-                position.Y = -16f + Mod(particles[i].Position.Y - camera.Y, (GameplayBufferHeight + (ExtraLoopBorder * Parallax)) / Parallax);
-                float num = MathF.PI / 2 + MathF.Sin(particles[i].RotationCounter * SpinSpeedMultiplier * particles[i].MaxRotate) * 1.0f;
+                position.X = -16f + Mod(particle.Position.X - camera.X, (GameplayBufferWidth + (ExtraLoopBorder * Parallax)) / Parallax);
+                position.Y = -16f + Mod(particle.Position.Y - camera.Y, (GameplayBufferHeight + (ExtraLoopBorder * Parallax)) / Parallax);
+                float num = MathF.PI / 2 + MathF.Sin(particle.RotationCounter * SpinSpeedMultiplier * particle.MaxRotate) * 1.0f;
                 position += Calc.AngleToVector(num, 4f);
 
                 float windStrengthX = (level as Level).Wind.X * WindXMultiplier;
@@ -146,14 +165,14 @@ public class WindPetals : Backdrop
                             windStrengthY / 300f * (n / BlurDensity)
                             )
                         ) * Parallax,
-                        particles[i].Color * Calc.Map(n, 1, BlurCount - 1, 0.5f, 0) * fade * Math.Max(Math.Min(Math.Abs(windStrengthX) / 300, 1), Math.Min(Math.Abs(windStrengthY) / 300, 1)) * Alpha, 1f * Scale, (num - 0.8f) * SpinAmount);
+                        particle.Color * Calc.Map(n, 1, BlurCount - 1, 0.5f, 0) * fade * Math.Max(Math.Min(Math.Abs(windStrengthX) / 300, 1), Math.Min(Math.Abs(windStrengthY) / 300, 1)) * Alpha, 1f * Scale, (num - 0.8f) * SpinAmount);
                 }
-                mTexture.DrawCentered(position * Parallax, particles[i].Color * fade2 * Alpha, 1f * Scale, (num - 0.8f) * SpinAmount);
+                mTexture.DrawCentered(position * Parallax, particle.Color * fade2 * Alpha, 1f * Scale, (num - 0.8f) * SpinAmount);
             }
         }
     }
 
-    private float Mod(float x, float m)
+    private static float Mod(float x, float m)
     {
         return (x % m + m) % m;
     }
